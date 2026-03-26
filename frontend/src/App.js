@@ -1,7 +1,9 @@
 import React, { useState } from "react";
 import axios from "axios";
+import LoginPage from "./LoginPage"; 
 
 function App() {
+  const [isLoggedIn, setIsLoggedIn] = useState(false); 
   const [summary, setSummary] = useState("");
   const [tags, setTags] = useState([]);
   const [query, setQuery] = useState("");
@@ -35,6 +37,10 @@ function App() {
     setSummary(res.data.summary);
     setTags(res.data.tags);
   };
+
+  if (!isLoggedIn) {
+    return <LoginPage onLoginSuccess={() => setIsLoggedIn(true)} />;
+  }
 
   return (
     <div style={{ padding: "20px" }}>
