@@ -1,9 +1,11 @@
+from flask_cors import CORS
 from flask import Flask, request, jsonify
 import fitz  # PyMuPDF
 import spacy
 import requests
 
 app = Flask(__name__)
+CORS(app)
 
 # Load models
 nlp = spacy.load("en_core_web_sm")
